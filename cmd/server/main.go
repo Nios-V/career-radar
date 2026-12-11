@@ -1,7 +1,8 @@
-package server
+package main
 
 import (
 	"context"
+	"errors"
 	"log/slog"
 	"net/http"
 	"os"
@@ -9,9 +10,11 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/Nios-V/career-radar/internal/config"
-	"github.com/Nios-V/career-radar/internal/httpapi"
 	"github.com/gin-gonic/gin"
+
+	"github.com/Nios-V/career-radar/internal/config"
+	"github.com/Nios-V/career-radar/internal/db"
+	"github.com/Nios-V/career-radar/internal/httpapi"
 )
 
 func main() {
@@ -33,17 +36,28 @@ func run() error {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
+	pool, err := db.Connect(ctx, cfg.DatabaseURL)
+	if err != nil {
+		return err
+	}
+	defer pool.Close()
+
+	if err := db.Migrate(ctx, pool); err != nil {
+		return err
+	}
+	slog.Info("Migraciones aplicadas")
+
 	gin.SetMode(gin.ReleaseMode)
 	srv := &http.Server{
 		Addr:              cfg.HTTPAddr,
-		Handler:           httpapi.NewRouter(),
+		Handler:           httpapi.NewRouter(pool),
 		ReadHeaderTimeout: 5 * time.Second,
 	}
 
-	errCh := make(chan error, 11)
+	errCh := make(chan error, 1)
 	go func() {
 		slog.Info("Servidor HTTP iniciado", "addr", cfg.HTTPAddr)
-		if err := srv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
+		if err := srv.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
 			errCh <- err
 		}
 		close(errCh)
