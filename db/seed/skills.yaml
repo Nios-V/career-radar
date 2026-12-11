@@ -1,0 +1,146 @@
+# Catálogo inicial. Los alias se normalizan al cargarlos (skills.NormalizeAlias),
+# y el nombre canónico se agrega como alias automáticamente.
+# Al editar este archivo, sube `version` para que la app aplique los cambios al arrancar.
+version: 1
+
+skills:
+  # --- language ---
+  - { name: Go, category: language, aliases: [golang] }
+  - { name: Python, category: language, aliases: [python3, py] }
+  - { name: JavaScript, category: language, aliases: [js, ecmascript, es6] }
+  - { name: TypeScript, category: language, aliases: [ts] }
+  - { name: Java, category: language, aliases: [java 17, java 21] }
+  - { name: Kotlin, category: language }
+  - { name: C#, category: language, aliases: [csharp, c sharp] }
+  - { name: C++, category: language, aliases: [cpp] }
+  - { name: C, category: language, aliases: [lenguaje c] }
+  - { name: Rust, category: language }
+  - { name: Ruby, category: language }
+  - { name: PHP, category: language }
+  - { name: Scala, category: language }
+  - { name: Swift, category: language }
+  - { name: Elixir, category: language }
+  - { name: SQL, category: language, aliases: [t-sql, pl/sql, plsql, tsql] }
+  - { name: Bash, category: language, aliases: [shell, shell scripting, sh, scripting en bash] }
+  - { name: HTML, category: language, aliases: [html5] }
+  - { name: CSS, category: language, aliases: [css3] }
+
+  # --- framework ---
+  - { name: Gin, category: framework, aliases: [gin gonic, gin-gonic] }
+  - { name: Echo, category: framework, aliases: [labstack echo] }
+  - { name: Fiber, category: framework, aliases: [gofiber] }
+  - { name: React, category: framework, aliases: [reactjs, react.js] }
+  - { name: Angular, category: framework, aliases: [angularjs, angular 2+] }
+  - { name: Vue, category: framework, aliases: [vue.js, vuejs, vue 3] }
+  - { name: Next.js, category: framework, aliases: [next, next js] }
+  - { name: Node.js, category: framework, aliases: [node, node js] }
+  - { name: Express, category: framework, aliases: [express.js, expressjs] }
+  - { name: NestJS, category: framework, aliases: [nest.js, nest] }
+  - { name: Django, category: framework, aliases: [django rest framework, drf] }
+  - { name: FastAPI, category: framework }
+  - { name: Flask, category: framework }
+  - { name: Spring Boot, category: framework, aliases: [spring, springboot, spring framework] }
+  - { name: .NET, category: framework, aliases: [dotnet, .net core, asp.net, asp.net core] }
+  - { name: Ruby on Rails, category: framework, aliases: [rails, ror] }
+  - { name: Laravel, category: framework }
+  - { name: Tailwind CSS, category: framework, aliases: [tailwind, tailwindcss] }
+  - { name: React Native, category: framework }
+  - { name: gRPC, category: framework, aliases: [protobuf, protocol buffers] }
+
+  # --- database ---
+  - { name: PostgreSQL, category: database, aliases: [postgres, postgre, psql, pg] }
+  - { name: MySQL, category: database }
+  - { name: MariaDB, category: database }
+  - { name: SQL Server, category: database, aliases: [mssql, microsoft sql server, ms sql server] }
+  - { name: Oracle Database, category: database, aliases: [oracle, oracle db] }
+  - { name: MongoDB, category: database, aliases: [mongo] }
+  - { name: Redis, category: database }
+  - { name: Elasticsearch, category: database, aliases: [elastic, elastic search, opensearch] }
+  - { name: DynamoDB, category: database, aliases: [aws dynamodb, amazon dynamodb] }
+  - { name: Cassandra, category: database, aliases: [apache cassandra] }
+  - { name: SQLite, category: database }
+  - { name: BigQuery, category: database, aliases: [google bigquery] }
+  - { name: Snowflake, category: database }
+  - { name: SQL databases, category: database, aliases: [bases de datos relacionales, relational databases, rdbms] }
+  - { name: NoSQL, category: database, aliases: [bases de datos nosql, nosql databases] }
+
+  # --- cloud ---
+  - { name: AWS, category: cloud, aliases: [amazon web services] }
+  - { name: GCP, category: cloud, aliases: [google cloud, google cloud platform] }
+  - { name: Azure, category: cloud, aliases: [microsoft azure] }
+  - { name: AWS Lambda, category: cloud, aliases: [lambda] }
+  - { name: Amazon S3, category: cloud, aliases: [s3, aws s3] }
+  - { name: Amazon EC2, category: cloud, aliases: [ec2, aws ec2] }
+  - { name: Amazon SQS, category: cloud, aliases: [sqs, aws sqs] }
+  - { name: Google Cloud Run, category: cloud, aliases: [cloud run] }
+  - { name: Firebase, category: cloud }
+  - { name: Serverless, category: cloud, aliases: [serverless architecture] }
+
+  # --- devops ---
+  - { name: Docker, category: devops, aliases: [docker compose, contenedores, containers] }
+  - { name: Kubernetes, category: devops, aliases: [k8s, eks, gke, aks] }
+  - { name: Terraform, category: devops, aliases: [iac, infrastructure as code, infraestructura como código] }
+  - { name: Ansible, category: devops }
+  - { name: Helm, category: devops }
+  - { name: GitHub Actions, category: devops, aliases: [gh actions] }
+  - { name: GitLab CI, category: devops, aliases: [gitlab ci/cd, gitlab-ci] }
+  - { name: Jenkins, category: devops }
+  - { name: Argo CD, category: devops, aliases: [argocd] }
+  - { name: Prometheus, category: devops }
+  - { name: Grafana, category: devops }
+  - { name: Datadog, category: devops }
+  - { name: Nginx, category: devops }
+  - { name: Linux, category: devops, aliases: [unix] }
+  - { name: OpenTelemetry, category: devops, aliases: [otel] }
+
+  # --- tool ---
+  - { name: Git, category: tool, aliases: [control de versiones, version control] }
+  - { name: GitHub, category: tool }
+  - { name: Jira, category: tool }
+  - { name: Kafka, category: tool, aliases: [apache kafka] }
+  - { name: RabbitMQ, category: tool, aliases: [rabbit mq] }
+  - { name: GraphQL, category: tool }
+  - { name: OpenAPI, category: tool, aliases: [swagger] }
+  - { name: Postman, category: tool }
+  - { name: Vite, category: tool, aliases: [vitejs] }
+  - { name: Webpack, category: tool }
+  - { name: Figma, category: tool }
+
+  # --- practice ---
+  - { name: REST APIs, category: practice, aliases: [rest, restful, api rest, apis rest, rest api, restful apis] }
+  - { name: Testing, category: practice, aliases: [unit testing, pruebas unitarias, tests unitarios, automated testing, testing automatizado] }
+  - { name: TDD, category: practice, aliases: [test driven development] }
+  - { name: CI/CD, category: practice, aliases: [continuous integration, integración continua, despliegue continuo] }
+  - { name: Microservices, category: practice, aliases: [microservicios, arquitectura de microservicios, microservices architecture] }
+  - { name: Clean Architecture, category: practice, aliases: [arquitectura limpia, hexagonal architecture, arquitectura hexagonal] }
+  - { name: Domain-Driven Design, category: practice, aliases: [ddd] }
+  - { name: Event-Driven Architecture, category: practice, aliases: [event driven, eda, arquitectura orientada a eventos] }
+  - { name: System Design, category: practice, aliases: [diseño de sistemas] }
+  - { name: Design Patterns, category: practice, aliases: [patrones de diseño] }
+  - { name: SOLID, category: practice, aliases: [principios solid] }
+  - { name: Distributed Systems, category: practice, aliases: [sistemas distribuidos] }
+  - { name: Concurrency, category: practice, aliases: [concurrencia, programación concurrente] }
+  - { name: Observability, category: practice, aliases: [observabilidad, monitoring, monitoreo] }
+  - { name: Application Security, category: practice, aliases: [owasp, seguridad, secure coding] }
+  - { name: Algorithms and Data Structures, category: practice, aliases: [algorithms, algoritmos, data structures, estructuras de datos, dsa] }
+  - { name: Agile, category: practice, aliases: [metodologías ágiles, agile methodologies] }
+  - { name: Scrum, category: practice }
+  - { name: Code Review, category: practice, aliases: [revisión de código] }
+  - { name: Performance Optimization, category: practice, aliases: [optimización de rendimiento, performance tuning] }
+  - { name: Machine Learning, category: practice, aliases: [ml, aprendizaje automático] }
+  - { name: LLM Integration, category: practice, aliases: [llms, llm, generative ai, ia generativa, genai] }
+
+  # --- domain ---
+  - { name: Fintech, category: domain }
+  - { name: Payments, category: domain, aliases: [pagos, medios de pago, payment systems] }
+  - { name: E-commerce, category: domain, aliases: [ecommerce, comercio electrónico] }
+  - { name: Banking, category: domain, aliases: [banca, sector bancario] }
+  - { name: Logistics, category: domain, aliases: [logística] }
+
+  # --- soft ---
+  - { name: English, category: soft, aliases: [inglés, ingles, inglés técnico, inglés avanzado] }
+  - { name: Communication, category: soft, aliases: [comunicación, comunicación efectiva] }
+  - { name: Teamwork, category: soft, aliases: [trabajo en equipo] }
+  - { name: Leadership, category: soft, aliases: [liderazgo] }
+  - { name: Problem Solving, category: soft, aliases: [resolución de problemas] }
+  - { name: Mentoring, category: soft, aliases: [mentoría] }

@@ -47,6 +47,12 @@ func run() error {
 	}
 	slog.Info("Migraciones aplicadas")
 
+	if applied, err := db.Seed(ctx, pool); err != nil {
+		return err
+	} else if applied {
+		slog.Info("Catálogo inicial de skills cargado")
+	}
+
 	gin.SetMode(gin.ReleaseMode)
 	srv := &http.Server{
 		Addr:              cfg.HTTPAddr,

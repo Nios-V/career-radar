@@ -55,4 +55,25 @@ func TestConnectAndMigrate(t *testing.T) {
 	if tables != 10 {
 		t.Errorf("tablas = %d, quería 10", tables)
 	}
+
+	// Seed: la primera vez se aplica, la segunda no hace nada.
+	if applied, err := Seed(ctx, pool); err != nil || !applied {
+		t.Fatalf("Seed (primera vez): applied=%v err=%v", applied, err)
+	}
+	if applied, err := Seed(ctx, pool); err != nil || applied {
+		t.Fatalf("Seed (segunda vez): applied=%v err=%v", applied, err)
+	}
+
+	var skillID int64
+	err = pool.QueryRow(ctx, `SELECT skill_id FROM skill_aliases WHERE alias = 'golang'`).Scan(&skillID)
+	if err != nil {
+		t.Fatalf("buscar alias golang: %v", err)
+	}
+	var name string
+	if err := pool.QueryRow(ctx, `SELECT name FROM skills WHERE id = $1`, skillID).Scan(&name); err != nil {
+		t.Fatal(err)
+	}
+	if name != "Go" {
+		t.Errorf("alias golang apunta a %q, quería Go", name)
+	}
 }
